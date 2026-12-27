@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aditya, video editor</title>
+<meta name="claude:search" content="A 3D video editor portfolio for Aditya. A retro monitor and an orange knot float over a meadow and follow the cursor, with sections for work, tools and background.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#0a55b5;--sky2:#9fd0f5;--ink:#0e1c36;--paper:#f3f8ff;--orange:#ff6a1a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--sky:#061a3d;--sky2:#2b5f9e;--ink:#eaf2ff;--paper:#0e1c36;color-scheme:dark}}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--sky),var(--sky2)) fixed;line-height:1.55}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative}
+section{padding:8vh 7vw}
+.hero{min-height:92vh;color:#fff;text-shadow:0 2px 16px #0006}
+h1{font-size:clamp(3rem,9vw,7rem);line-height:.95;margin:4vh 0 16px;letter-spacing:-.04em}
+h1 span{display:block;font:italic 400 .62em/1.1 'Instrument Serif',serif;letter-spacing:0}
+.hero p{max-width:34ch;font-size:1.15rem}
+.btn{display:inline-block;background:var(--orange);color:#14100c;text-shadow:none;font-weight:600;padding:12px 22px;border-radius:40px;text-decoration:none;margin:8px 8px 0 0}
+.panel{background:var(--paper);border-radius:28px;margin:0 4vw 8vh;padding:6vh 5vw}
+h2{font-size:clamp(2rem,5vw,3.5rem);margin:0 0 24px;letter-spacing:-.03em}
+.work{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.clip{margin:0}
+.frame{aspect-ratio:16/9;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:2rem;background:linear-gradient(135deg,#0a55b5,#ff6a1a);transition:transform .3s}
+.clip:hover .frame{transform:perspective(600px) rotateY(-8deg) scale(1.03)}
+.reel{aspect-ratio:9/16;max-height:380px;width:100%}
+figcaption{margin-top:8px}
+dt{font-weight:600;margin-top:14px}dd{margin:0}
+a{color:inherit}a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<main>
+<section class="hero">
+<h1>Aditya<span>edits that keep people watching.</span></h1>
+<p>Freelance video editor in Nagpur, cutting YouTube videos and social media reels.</p>
+<a class="btn" href="#work">See the work</a><a class="btn" href="#contact">Hire me</a>
+</section>
+<section class="panel" id="work">
+<h2>YouTube videos</h2>
+<div class="work">
+<figure class="clip"><div class="frame">▶</div><figcaption>Your video title here</figcaption></figure>
+<figure class="clip"><div class="frame">▶</div><figcaption>Your video title here</figcaption></figure>
+<figure class="clip"><div class="frame">▶</div><figcaption>Your video title here</figcaption></figure>
+</div>
+<h2 style="margin-top:48px">Reels</h2>
+<div class="work">
+<figure class="clip"><div class="frame reel">▶</div><figcaption>Your reel title here</figcaption></figure>
+<figure class="clip"><div class="frame reel">▶</div><figcaption>Your reel title here</figcaption></figure>
+<figure class="clip"><div class="frame reel">▶</div><figcaption>Your reel title here</figcaption></figure>
+</div>
+</section>
+<section class="panel">
+<h2>What I work with</h2>
+<dl>
+<dt>Editing and design</dt><dd>Premiere Pro, Photoshop, Canva, basic After Effects</dd>
+<dt>3D</dt><dd>3ds Max, Unreal Engine</dd>
+<dt>Training</dt><dd>Diploma in AdvFX, MAAC. BBA in Marketing, RTMNU</dd>
+<dt>Freelancing</dt><dd>Since around October 2024</dd>
+</dl>
+</section>
+<section class="panel" id="contact">
+<h2>Have footage waiting?</h2>
+<p>Add your email or WhatsApp link here.</p>
+<a class="btn" href="https://adi19.carrd.co" target="_blank" rel="noopener">Current portfolio</a>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+if(!window.THREE)return;
+let r;try{r=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,alpha:true})}catch(e){return}
+r.setPixelRatio(Math.min(devicePixelRatio,2));
+const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.z=12;
+s.add(new THREE.HemisphereLight(0xdff0ff,0x3a6b20,.9));
+const sun=new THREE.DirectionalLight(0xfff2dd,.8);sun.position.set(3,5,6);s.add(sun);
+const mat=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.5},o));
+const add=(g,m,p,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
+const hill=add(new THREE.SphereGeometry(14,64,48),mat(0x5ca832,{roughness:1}),s,0,-17.2,-3);
+const fg=new THREE.SphereGeometry(.07,8,8),cols=[0xffffff,0xff6fae,0xffd21f,0x9b6bff];
+for(let i=0;i<260;i++){const v=new THREE.Vector3((Math.random()-.5)*1.4,1,Math.random()*.9).normalize().multiplyScalar(14.05);add(fg,mat(cols[i%4]),hill,v.x,v.y,v.z)}
+const rig=new THREE.Group();s.add(rig);
+add(new THREE.BoxGeometry(3.4,2.7,1.6),mat(0xe8dfc8),rig);
+add(new THREE.BoxGeometry(1.4,.5,1),mat(0xcfc5ac),rig,0,-1.6,0);
+const c=document.createElement('canvas');c.width=512;c.height=384;const g=c.getContext('2d'),tex=new THREE.CanvasTexture(c);
+add(new THREE.PlaneGeometry(2.8,2.1),new THREE.MeshBasicMaterial({map:tex}),rig,0,.05,.81);
+const knot=add(new THREE.TorusKnotGeometry(.65,.2,160,24),mat(0xff6a1a,{metalness:.35,roughness:.18}),rig,1.3,.2,1.6);
+const flies=[...Array(6)].map((_,i)=>{const b=new THREE.Group(),w=new THREE.CircleGeometry(.16,12);w.translate(.15,0,0);
+const m=mat(0xff8a1f,{side:THREE.DoubleSide});const a=add(w,m,b),d=add(w,m,b);s.add(b);return{b,a,d,i}});
+function screen(t){g.fillStyle='#0e1c36';g.fillRect(0,0,512,384);
+const gr=g.createLinearGradient(0,0,512,240);gr.addColorStop(0,'#2a8bf0');gr.addColorStop(1,'#ff8a3d');g.fillStyle=gr;g.fillRect(24,20,464,220);
+g.fillStyle='#fff';g.beginPath();g.moveTo(230,95);g.lineTo(230,165);g.lineTo(292,130);g.fill();
+['#4fa3ff','#ff6a1a','#59c36a'].forEach((col,row)=>{g.fillStyle=col;for(let k=0;k<4;k++)g.fillRect(24+k*120+row*17,262+row*36,104,26)});
+g.fillStyle='#fff';g.fillRect(24+(t*60)%464,250,4,120);tex.needsUpdate=true}
+let px=0,py=0,wide=true;
+addEventListener('pointermove',e=>{px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1});
+function size(){r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;wide=cam.aspect>1;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(ms){const t=still?0:ms/1000,sc=Math.min(scrollY/innerHeight,1),k=still?0:1;
+rig.position.x+=((wide?2.8:0)-sc*(wide?5.6:0)-rig.position.x)*.08;
+rig.position.y=(wide?-.2:-1.9)+Math.sin(t)*.08;
+rig.scale.setScalar(wide?1:.62);
+rig.rotation.y+=((wide?-.3:0)+px*.35*k+sc*.6*k-rig.rotation.y)*.06;
+rig.rotation.x+=(py*.18*k-rig.rotation.x)*.06;
+knot.rotation.set(t*.3,t*.5,0);
+flies.forEach(f=>{const i=f.i;f.b.position.set(Math.sin(t*.3+i*1.7)*5,Math.sin(t*.7+i)*1.2+i%3-.6,Math.cos(t*.4+i)*1.5);
+const flap=Math.sin(t*12+i)*1;f.a.rotation.y=flap;f.d.rotation.y=Math.PI-flap});
+screen(t);r.render(s,cam)}
+r.setAnimationLoop(frame);
+})();
+</script>
+</body>
+</html>
